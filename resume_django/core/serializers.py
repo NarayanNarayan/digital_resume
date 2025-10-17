@@ -36,7 +36,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         queryset=Certification.objects.all(),
         slug_field='id'
     )
-    achieveements = serializers.SlugRelatedField(
+    achievements = serializers.SlugRelatedField(
         many=True,
         read_only=False,
         queryset=Achievement.objects.all(),
@@ -55,7 +55,7 @@ class ProfileSerializer(serializers.ModelSerializer):
                   'projects',
                   'education',
                   'certifications',
-                  'achieveements']
+                  'achievements']
 
 
 class ResumeSerializer(serializers.ModelSerializer):
@@ -82,7 +82,7 @@ class ExperienceSerializer(serializers.ModelSerializer):
     )
     class Meta:
         model = Experience
-        fields = ['id','applicant','id','institutionName','startDate','endDate','work']
+        fields = ['id','applicant','position','institutionName','startDate','endDate','work']
 class EducationSerializer(serializers.ModelSerializer):
     applicant = serializers.SlugRelatedField(
         queryset=Profile.objects.all(),
@@ -108,7 +108,7 @@ class CertificationSerializer(serializers.ModelSerializer):
     )
     class Meta:
         model = Certification
-        fields = ['id','applicant','name','certificationId','issuingAthority','issueDate']
+        fields = ['id','applicant','name','certificationId','issuingAuthority','issueDate']
 
 
 class AchievementSerializer(serializers.ModelSerializer):

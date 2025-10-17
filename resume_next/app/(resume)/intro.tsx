@@ -1,8 +1,16 @@
 'use client';
 import { useState } from "react";
 import { useSearchParams } from 'next/navigation';
+import { Profile } from '../types';
 
-export default function Intro(profile:any) {
+interface IntroProps {
+  name?: string;
+  email?: string;
+  github?: string;
+  linkedin?: string;
+}
+
+export default function Intro(profile: IntroProps) {
 
   return (
     <div className="hcontainer">

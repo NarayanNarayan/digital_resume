@@ -2,8 +2,18 @@
 import { useState } from "react";
 import { useSearchParams } from 'next/navigation';
 import Link from "next/link";
+import { Profile } from './types';
 
-export default function Preview(profile:any) {
+interface PreviewProps {
+  id: string;
+  name: string;
+  headline: string;
+  email: string;
+  github: string;
+  linkedin: string;
+}
+
+export default function Preview(profile: PreviewProps) {
 
   return (
     

@@ -102,9 +102,9 @@ class CertificationAPIView(ListCreateAPIView):
     serializer_class=CertificationSerializer
     queryset=Certification.objects.all()
     filter_backends=[DjangoFilterBackend,filters.SearchFilter,filters.OrderingFilter]
-    search_fields=['id','name','certificationId','issuingAthority','issueDate']
-    filterset_fields=['id','name','certificationId','issuingAthority','issueDate']
-    Ordering_fields=['id','name','certificationId','issuingAthority','issueDate']
+    search_fields=['id','name','certificationId','issuingAuthority','issueDate']
+    filterset_fields=['id','name','certificationId','issuingAuthority','issueDate']
+    Ordering_fields=['id','name','certificationId','issuingAuthority','issueDate']
 
 '''
 CertificationDetailAPIView handles get,put and delete requests 
