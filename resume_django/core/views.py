@@ -85,4 +85,4 @@ On delete request it deletes data of the skill
 class SkillDetailAPIView(RetrieveUpdateDestroyAPIView):
     serializer_class=SkillSerializer
     lookup_field='id'
-    queryset=Profile.objects.all()
+    queryset=Skill.objects.all()

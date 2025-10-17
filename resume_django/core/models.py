@@ -91,14 +91,14 @@ class Certification(models.Model):
     applicant=models.ForeignKey(Profile,related_name='certifications',on_delete=models.CASCADE)
     name=models.CharField(max_length=64)
     certificationId=models.CharField(max_length=64,null=True)
-    issuingAthority=models.CharField(max_length=64)
+    issuingAuthority=models.CharField(max_length=64)
     issueDate = models.DateField()
     def __str__(self) -> str:
         return self.name
 
 class Achievement(models.Model):
     #applicant=models.On
-    applicant=models.ForeignKey(Profile,related_name='achieveements',on_delete=models.CASCADE)
+    applicant=models.ForeignKey(Profile,related_name='achievements',on_delete=models.CASCADE)
     name=models.CharField(max_length=64)
     def __str__(self) -> str:
         return self.name

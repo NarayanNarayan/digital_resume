@@ -1,14 +1,15 @@
 'use client';
 import { useState } from "react";
 import { useSearchParams } from 'next/navigation';
+import { Experience } from '../types';
 
-function point(s:string){
+function point(s: string) {
   return (
-    <li>{s}</li>
+    <li key={s}>{s}</li>
   )
 }
 
-function Experience(exp:any){
+function ExperienceItem(exp: Experience) {
   return (
     <>
     <div className="hcontainer"> 
@@ -17,18 +18,22 @@ function Experience(exp:any){
     </div>
     <p className="h4">{exp.description}</p>
     
-    {exp.line.map(point)}
+    {exp.line?.map(point)}
     </>
   );
 }
 
-export default function Experiences(data:any) {
+interface ExperienceSectionProps {
+  experience: Experience[];
+}
+
+export default function ExperienceSection(data: ExperienceSectionProps) {
 
   return (
     <>
     <div className="h2">Experience</div>
     {/* <Experience {...exps}></Experience> */}
-    {data.experience.map(Experience)}
+    {data.experience.map((exp, index) => <ExperienceItem key={index} {...exp} />)}
     </>
   );
 }
